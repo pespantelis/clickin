@@ -1,0 +1,14 @@
+import { z } from 'zod'
+
+export const signInSchema = z.object({
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(1, 'Password is required'),
+})
+
+export type SignInInput = z.infer<typeof signInSchema>
+
+export interface SignInErrors {
+  email?: string[]
+  password?: string[]
+  general?: string[]
+}
